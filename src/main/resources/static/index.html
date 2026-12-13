@@ -119,7 +119,7 @@
 
       <h2>Optimized Filters</h2>
       <select id="minScore">
-        <option value="0">Any CS match</option>
+        <option value="0">B.Tech/B.E. CSE/CS only</option>
         <option value="60">60%+ match</option>
         <option value="75">75%+ match</option>
         <option value="90">90%+ match</option>
@@ -137,7 +137,7 @@
       <div class="topbar">
         <div>
           <h1>Automated CS/CSE job tracker with alerts.</h1>
-          <p class="muted">CS/CSE eligibility is matched from the source post and refreshed every 30 minutes.</p>
+          <p class="muted">Only B.Tech/B.E. Computer Science or CSE eligibility is matched from the source post and refreshed every 30 minutes.</p>
         </div>
         <button class="primary" id="refreshBtn">Refresh</button>
         <button id="alertBtn">Alerts</button>
@@ -535,10 +535,10 @@
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload)
       });
-      const payload = response.ok ? null : await response.json().catch(() => null);
+      const failurePayload = response.ok ? null : await response.json().catch(() => null);
       byId("alertStatus").textContent = response.ok
         ? "Alert preference saved. New jobs will be checked on every scheduled scan."
-        : (payload?.detail || "Could not save preference.");
+        : (failurePayload?.detail || "Could not save preference.");
     });
 
     async function saveJob(jobId) {

@@ -40,6 +40,6 @@ public class JobRelevanceScorer {
     }
 
     public boolean isRelevant(String title, String eligibility, List<String> skills) {
-        return eligibilityMatcher.matches(eligibility) || score(title, eligibility, skills) >= 65;
+        return eligibilityMatcher.matches(eligibility);
     }
 }

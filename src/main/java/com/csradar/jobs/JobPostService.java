@@ -12,10 +12,13 @@ import org.springframework.transaction.annotation.Transactional;
 public class JobPostService {
     private final JobPostRepository repository;
     private final JobScraperService scraperService;
+    private final CseEligibilityMatcher eligibilityMatcher;
 
-    public JobPostService(JobPostRepository repository, JobScraperService scraperService) {
+    public JobPostService(JobPostRepository repository, JobScraperService scraperService,
+                          CseEligibilityMatcher eligibilityMatcher) {
         this.repository = repository;
         this.scraperService = scraperService;
+        this.eligibilityMatcher = eligibilityMatcher;
     }
 
     @Transactional(readOnly = true)
@@ -25,6 +28,7 @@ public class JobPostService {
         boolean urgentOnly = Boolean.TRUE.equals(request.urgentOnly());
         int minScore = request.minScore() == null ? 0 : request.minScore();
         return repository.findAll().stream()
+                .filter(job -> eligibilityMatcher.matches(job.getEligibility()))
                 .filter(job -> request.category() == null || job.getCategory() == request.category())
                 .filter(job -> request.type() == null || job.getType() == request.type())
                 .filter(job -> !activeOnly || isActive(job))

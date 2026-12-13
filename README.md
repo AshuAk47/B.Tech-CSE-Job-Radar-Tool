@@ -66,4 +66,4 @@ For Gmail, create a Google App Password and set `MAIL_HOST=smtp.gmail.com`, `MAI
 
 ## Live Refresh Behaviour
 
-Each scan collects current SarkariResult recruitment links, opens each post, requires a degree plus a CS-related specialization, rejects expired last dates, and upserts by source URL. New URLs are published in the dashboard and matched against users' alert preferences. The matcher covers Computer Science, CSE, Computer Engineering, IT, Computer Applications, Software Engineering, Cyber Security, AI/ML, Data Science, Cloud, Networking, BCA, MCA, BSc CS, BE, and BTech wording.
+Each scan collects current SarkariResult recruitment links, opens each post, requires explicit B.Tech or B.E. plus Computer Science, Computer Science Engineering, Computer Engineering, or CSE eligibility, rejects expired last dates, and upserts by source URL. BCA, MCA, BSc, MSc, MTech, IT, AI/ML, and other non-CSE qualifications are deliberately excluded. New URLs are published in the dashboard and matched against users' alert preferences.

@@ -21,10 +21,13 @@ class JobRelevanceScorerTest {
     }
 
     @Test
-    void matchesCommonCsAndItQualificationWordings() {
-        assertThat(eligibilityMatcher.matches("BE / B.Tech in Computer Science & Engineering or Information Technology")).isTrue();
-        assertThat(eligibilityMatcher.matches("B.Tech in AI, Data Science, Cyber Security or Computer Engineering")).isTrue();
-        assertThat(eligibilityMatcher.matches("MCA / BCA / B.Sc Computer Applications candidates are eligible")).isTrue();
+    void matchesOnlyBtechOrBeComputerScienceAndCseQualificationWordings() {
+        assertThat(eligibilityMatcher.matches("BE / B.Tech in Computer Science & Engineering")).isTrue();
+        assertThat(eligibilityMatcher.matches("B.Tech CSE candidates are eligible")).isTrue();
+        assertThat(eligibilityMatcher.matches("B.Tech in Computer Engineering")).isTrue();
+        assertThat(eligibilityMatcher.matches("B.Tech in Information Technology")).isFalse();
+        assertThat(eligibilityMatcher.matches("MCA / BCA / B.Sc Computer Applications candidates are eligible")).isFalse();
+        assertThat(eligibilityMatcher.matches("M.Tech in Computer Science candidates are eligible")).isFalse();
     }
 
     @Test
